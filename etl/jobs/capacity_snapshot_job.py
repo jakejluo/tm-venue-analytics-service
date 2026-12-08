@@ -14,6 +14,7 @@ from etl.config import (
     WAREHOUSE_JDBC_URL,
     WAREHOUSE_PROPERTIES,
 )
+from etl.contract import ACCOUNT_HOLDER_NAME, ACCOUNT_HOLDER_SOURCE
 from etl.schemas import SALES_ORDER_SCHEMA
 
 
@@ -32,7 +33,7 @@ def to_unscanned_attendance(orders: DataFrame, attendance: DataFrame) -> DataFra
         .join(scanned, ["acct_id", "event_id"], "left_anti")
         .select(
             "acct_id",
-            F.col("buyer_account_holder").alias("Account Holder"),
+            F.col(ACCOUNT_HOLDER_SOURCE).alias(ACCOUNT_HOLDER_NAME),
             "event_id",
             "venue_id",
             "seat_section",
