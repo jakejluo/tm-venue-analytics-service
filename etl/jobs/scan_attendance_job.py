@@ -3,6 +3,7 @@ from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
 from etl.config import FAN_ATTENDANCE_FACT, KAFKA_BROKERS, WAREHOUSE_JDBC_URL, WAREHOUSE_PROPERTIES
+from etl.contract import ACCOUNT_HOLDER_NAME, ACCOUNT_HOLDER_SOURCE
 from etl.schemas import TICKET_SCANNED_SCHEMA
 
 TICKET_SCANNED_TOPIC = "ticket.scanned"
@@ -11,7 +12,7 @@ TICKET_SCANNED_TOPIC = "ticket.scanned"
 def to_attendance_fact(scans: DataFrame) -> DataFrame:
     return scans.select(
         F.concat_ws("-", "account_prefix", "id_num").alias("acct_id"),
-        F.col("buyer_email").alias("Account Holder"),
+        F.col(ACCOUNT_HOLDER_SOURCE).alias(ACCOUNT_HOLDER_NAME),
         "event_id",
         "venue_id",
         "seat_section",
